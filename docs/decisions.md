@@ -23,3 +23,11 @@ Resumes are rendered from a single HTML/CSS template used for both preview and P
 ## ADR-006 — Exact dependency versions
 
 `save-exact=true` pins installed versions and `engine-strict=true` enforces the required Node.js version.
+
+## ADR-007 — Design tokens with Tailwind CSS v4
+
+Tokens are declared once in `@theme` (`apps/web/src/index.css`). The default Tailwind palette is removed, so only theme colors can be used. Components use semantic tokens (`bg-surface`, `text-accent`), never raw hex values. Primary actions use violet; red is reserved for offensive-security highlights.
+
+## ADR-008 — Self-hosted fonts
+
+Inter (variable) and IBM Plex Mono are served from the application through Fontsource, avoiding requests to third-party font services.
