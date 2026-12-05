@@ -12,7 +12,10 @@
     "build:web": "npm run build -w @portfolio/web",
     "lint:web": "npm run lint -w @portfolio/web",
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "dev:api": "npm run dev -w @portfolio/api",
+    "build:api": "npm run build -w @portfolio/api",
+    "typecheck:api": "npm run typecheck -w @portfolio/api"
   },
   "engines": {
     "node": ">=24"
