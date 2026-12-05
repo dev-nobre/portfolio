@@ -10,7 +10,7 @@ TypeScript on both sides allows sharing Zod schemas. Spring Boot was considered 
 
 ## ADR-003 — Bilingual site (pt-BR and en)
 
-Portuguese is the default locale with no URL prefix; English uses the `/en` prefix. User-authored content stores both languages; when a translation is missing, the Portuguese version is shown with a notice. Locale values are validated against an allow-list.
+Portuguese is the default locale with no URL prefix; English uses the `/en` prefix. User-authored content stores both languages; when a translation is missing, the Portuguese version is shown with a notice. Locale values are validated against an allow-list. The visitor's explicit choice is remembered in `localStorage` and only applied when opening the root URL; the URL always wins.
 
 ## ADR-004 — Brand
 
@@ -31,3 +31,11 @@ Tokens are declared once in `@theme` (`apps/web/src/index.css`). The default Tai
 ## ADR-008 — Self-hosted fonts
 
 Inter (variable) and IBM Plex Mono are served from the application through Fontsource, avoiding requests to third-party font services.
+
+## ADR-009 — GitHub Flow with squash merges
+
+`main` is protected and always stable. Work happens in short-lived branches (`feat/*`, `fix/*`, `chore/*`, `docs/*`) merged through pull requests with squash merge, keeping one Conventional Commit per change on `main`. Releases follow Semantic Versioning, with `v1.0.0` reserved for the first complete functional version.
+
+## ADR-010 — Typed translation dictionaries instead of an i18n library
+
+Interface strings live in typed dictionaries (`pt` is the source shape; `en` must match it, enforced by the compiler). Content strings come from the database in both languages. This avoids a dependency while the UI vocabulary is small; a library such as i18next can be adopted if pluralization, many locales or lazy-loaded translations become necessary.

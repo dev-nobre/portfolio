@@ -1,11 +1,9 @@
-import { useLocale } from '../i18n/locale-context'
-
-const title = { pt: 'Currículo', en: 'Resume' }
+import { useMessages } from '../i18n/use-messages'
 
 function ResumePage() {
-  const locale = useLocale()
+  const t = useMessages()
 
-  return <h1 className="text-5xl font-bold tracking-tighter">{title[locale]}</h1>
+  return <h1 className="text-5xl font-bold tracking-tighter">{t.pages.resume}</h1>
 }
 
 export default ResumePage

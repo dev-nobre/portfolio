@@ -6,6 +6,9 @@ import '@fontsource/ibm-plex-mono/500.css'
 import '@fontsource/ibm-plex-mono/600.css'
 import './index.css'
 import App from './App.tsx'
+import { applyStoredLocale } from './i18n/locale-preference'
+
+applyStoredLocale()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
