@@ -1,0 +1,13 @@
+{
+  "name": "portfolio",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Full-stack personal portfolio, CMS, knowledge base and resume builder by Gustavo Nobre.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  }
+}
