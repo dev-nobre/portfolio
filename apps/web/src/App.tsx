@@ -1,37 +1,37 @@
-const swatches = [
-  { name: 'background', className: 'bg-background' },
-  { name: 'surface', className: 'bg-surface' },
-  { name: 'surface-raised', className: 'bg-surface-raised' },
-  { name: 'primary', className: 'bg-primary' },
-  { name: 'secondary', className: 'bg-secondary' },
-  { name: 'accent', className: 'bg-accent' },
-  { name: 'accent-strong', className: 'bg-accent-strong' },
-  { name: 'foreground', className: 'bg-foreground' },
-]
+import type { ReactElement } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router'
+import { locales } from './i18n/locales'
+import LocaleLayout from './layouts/LocaleLayout'
+import AboutPage from './pages/AboutPage'
+import HomePage from './pages/HomePage'
+import KnowledgePage from './pages/KnowledgePage'
+import NotFoundPage from './pages/NotFoundPage'
+import ProjectsPage from './pages/ProjectsPage'
+import ResumePage from './pages/ResumePage'
+import { notFoundPaths, pageKeys, pagePaths, type PageKey } from './routes/paths'
+
+const pageElements: Record<PageKey, ReactElement> = {
+  home: <HomePage />,
+  about: <AboutPage />,
+  projects: <ProjectsPage />,
+  knowledge: <KnowledgePage />,
+  resume: <ResumePage />,
+}
 
 function App() {
   return (
-    <main className="mx-auto flex min-h-svh max-w-6xl flex-col justify-center gap-6 px-6 py-16">
-      <p className="tracking-widest text-foreground-secondary">
-        DESIGN TOKENS <span className="text-secondary">—</span>
-      </p>
-      <h1 className="text-5xl font-bold tracking-tighter md:text-7xl">Gustavo Nobre</h1>
-      <p className="text-xl font-semibold">
-        <span className="mr-3 text-accent">/</span>Build. Break. Understand.
-      </p>
-      <p className="max-w-xl leading-relaxed text-foreground-secondary">
-        Estudante de Sistemas de Informação, desenvolvedor de software e em transição de carreira
-        para segurança ofensiva.
-      </p>
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {swatches.map((swatch) => (
-          <li key={swatch.name} className="rounded-md border border-border bg-surface p-3">
-            <div className={`h-12 rounded-sm border border-border-strong ${swatch.className}`} />
-            <p className="mt-2 text-sm text-muted">{swatch.name}</p>
-          </li>
+    <BrowserRouter>
+      <Routes>
+        {locales.map((locale) => (
+          <Route key={locale} element={<LocaleLayout locale={locale} />}>
+            {pageKeys.map((page) => (
+              <Route key={page} path={pagePaths[locale][page]} element={pageElements[page]} />
+            ))}
+            <Route path={notFoundPaths[locale]} element={<NotFoundPage />} />
+          </Route>
         ))}
-      </ul>
-    </main>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
