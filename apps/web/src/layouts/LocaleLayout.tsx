@@ -1,7 +1,11 @@
+import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 import { useEffect } from 'react'
 import { Outlet } from 'react-router'
-import { htmlLang, type Locale } from '../i18n/locales'
+import Container from '../components/layout/Container'
+import SiteFooter from '../components/layout/SiteFooter'
+import SiteHeader from '../components/layout/SiteHeader'
 import { LocaleContext } from '../i18n/locale-context'
+import { htmlLang, type Locale } from '../i18n/locales'
 
 type LocaleLayoutProps = {
   locale: Locale
@@ -14,9 +18,19 @@ function LocaleLayout({ locale }: LocaleLayoutProps) {
 
   return (
     <LocaleContext value={locale}>
-      <main className="mx-auto min-h-svh max-w-6xl px-6 py-16">
-        <Outlet />
-      </main>
+      <LazyMotion features={domAnimation} strict>
+        <MotionConfig reducedMotion="user">
+          <div className="flex min-h-svh flex-col">
+            <SiteHeader />
+            <main id="content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+              <Container className="flex flex-1 flex-col pt-10 md:pt-12">
+                <Outlet />
+              </Container>
+            </main>
+            <SiteFooter />
+          </div>
+        </MotionConfig>
+      </LazyMotion>
     </LocaleContext>
   )
 }

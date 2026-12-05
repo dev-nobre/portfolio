@@ -1,21 +1,26 @@
-import { useLocale } from '../i18n/locale-context'
-
-const intro = {
-  pt: 'Estudante de Sistemas de Informação, desenvolvedor de software e em transição de carreira para segurança ofensiva.',
-  en: 'Information Systems student, software developer transitioning into offensive security.',
-}
+import * as m from 'motion/react-m'
+import FeaturedProjects from '../components/home/FeaturedProjects'
+import FocusAreas from '../components/home/FocusAreas'
+import HeroSection from '../components/home/HeroSection'
+import KnowledgePreview from '../components/home/KnowledgePreview'
+import { gridStagger } from '../components/motion/variants'
 
 function HomePage() {
-  const locale = useLocale()
-
   return (
-    <section className="flex flex-col gap-6">
-      <h1 className="text-5xl font-bold tracking-tighter md:text-7xl">Gustavo Nobre</h1>
-      <p className="text-xl font-semibold">
-        <span className="mr-3 text-accent">/</span>Build. Break. Understand.
-      </p>
-      <p className="max-w-xl leading-relaxed text-foreground-secondary">{intro[locale]}</p>
-    </section>
+    <div className="flex flex-1 flex-col justify-center pb-4">
+      <HeroSection />
+      <m.div
+        variants={gridStagger}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.15 }}
+        className="grid gap-12 py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-0"
+      >
+        <FocusAreas />
+        <FeaturedProjects />
+        <KnowledgePreview />
+      </m.div>
+    </div>
   )
 }
 
