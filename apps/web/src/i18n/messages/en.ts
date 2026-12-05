@@ -44,6 +44,16 @@ export const en: Messages = {
     knowledgeFollow: 'Follow on GitHub',
     newTab: '(opens in a new tab)',
   },
+  about: {
+    eyebrow: 'ABOUT ME',
+    paragraphs: [
+      'Information Systems student. I build software and I am steering my career toward offensive security.',
+      'I am interested in building solutions, understanding how systems work in practice, identifying weaknesses and strengthening the security of applications and infrastructure.',
+    ],
+    resumeCta: 'View Resume',
+    projectsCta: 'Projects',
+    areasTitle: 'Focus Areas',
+  },
   notFound: {
     title: 'Page not found',
     back: 'Back to home',
