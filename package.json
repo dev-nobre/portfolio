@@ -10,9 +10,14 @@
   "scripts": {
     "dev:web": "npm run dev -w @portfolio/web",
     "build:web": "npm run build -w @portfolio/web",
-    "lint:web": "npm run lint -w @portfolio/web"
+    "lint:web": "npm run lint -w @portfolio/web",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
   },
   "engines": {
     "node": ">=24"
+  },
+  "devDependencies": {
+    "prettier": "VERSÃO_INSTALADA"
   }
 }
