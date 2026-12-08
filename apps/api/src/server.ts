@@ -1,5 +1,14 @@
 import { createApp } from './app.js'
+import { connectDatabase, disconnectDatabase } from './config/database.js'
 import { env } from './config/env.js'
+
+try {
+  await connectDatabase()
+} catch (error) {
+  const reason = error instanceof Error ? `${error.name}: ${error.message}` : 'Unknown error'
+  console.error(`Failed to connect to MongoDB — ${reason}`)
+  process.exit(1)
+}
 
 const app = createApp()
 
@@ -14,7 +23,10 @@ const server = app.listen(env.PORT, env.HOST, (error) => {
 
 function shutdown(signal: string) {
   console.log(`${signal} received, closing API`)
-  server.close(() => process.exit(0))
+  server.close(async () => {
+    await disconnectDatabase()
+    process.exit(0)
+  })
 }
 
 process.on('SIGINT', () => shutdown('SIGINT'))
