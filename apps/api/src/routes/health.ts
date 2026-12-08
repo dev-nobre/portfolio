@@ -1,9 +1,10 @@
 import { Router } from 'express'
-import { isDatabaseConnected } from '../config/database.js'
+import { connectDatabase, isDatabaseConnected } from '../config/database.js'
 
 export const healthRouter = Router()
 
-healthRouter.get('/', (_req, res) => {
+healthRouter.get('/', async (_req, res) => {
+  await connectDatabase().catch(() => undefined)
   const databaseUp = isDatabaseConnected()
 
   res.status(databaseUp ? 200 : 503).json({

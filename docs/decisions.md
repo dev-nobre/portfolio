@@ -43,3 +43,7 @@ Interface strings live in typed dictionaries (`pt` is the source shape; `en` mus
 ## ADR-011 — MongoDB Atlas with least privilege
 
 Development uses a dedicated Atlas database (`portfolio_dev`) accessed by a user with `readWrite` on that database only; production will use a separate database and credentials. Network access is restricted to an IP allow-list, never `0.0.0.0/0`. Mongoose runs with `sanitizeFilter` and `strictQuery` enabled to reduce NoSQL injection risk. The connection string lives only in environment variables.
+
+## ADR-012 — Single admin with server-side sessions
+
+There is no public sign-up: the only account is created or reset with `npm run admin:create`, and a second username is refused. Passwords (15–128 characters) are hashed with Argon2id (64 MiB, 3 iterations, 4 lanes) and rehashed on login when parameters change. Sessions are stored in MongoDB so they survive serverless cold starts: the cookie carries a random 256-bit token and the database keeps only its SHA-256 hash. Sessions expire after 2 hours idle or 12 hours in total, through a TTL index; logout and password resets delete them on the server. The cookie is `HttpOnly`, `SameSite=Strict`, `Secure` and `__Host-` prefixed in production. State-changing requests require a per-session CSRF token in `X-CSRF-Token`, and any request whose `Origin` or `Sec-Fetch-Site` is cross-site is rejected. Failed logins are counted in MongoDB, so the limit holds across function instances. A custom implementation was preferred over `express-session` to keep these rules explicit and testable.

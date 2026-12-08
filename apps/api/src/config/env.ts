@@ -5,6 +5,7 @@ const envSchema = z.object({
   HOST: z.string().min(1).default('127.0.0.1'),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   MONGODB_URI: z.string().regex(/^mongodb(\+srv)?:\/\/.+/),
+  TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
 })
 
 const parsed = envSchema.safeParse(process.env)
@@ -16,3 +17,4 @@ if (!parsed.success) {
 }
 
 export const env = parsed.data
+export const isProduction = env.NODE_ENV === 'production'
