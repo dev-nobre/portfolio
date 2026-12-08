@@ -15,6 +15,18 @@ Full-stack personal platform: public portfolio (pt-BR / en), private admin works
 - Node.js 24+
 - Git
 
+## Local development
+
+```powershell
+npm install
+Copy-Item apps\api\.env.example apps\api\.env   # then fill in MONGODB_URI
+npm run admin:create                           # create the admin account or reset its password
+npm run dev:api                                # http://127.0.0.1:4000
+npm run dev:web                                # http://localhost:5174
+npm run test:api                               # uses an in-memory MongoDB
+```
+
 ## Documentation
 
 - [Architectural decisions](docs/decisions.md)
+- [Security](docs/security.md)

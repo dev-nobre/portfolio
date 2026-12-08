@@ -1,4 +1,5 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express'
+import { HttpError } from '../lib/http-error.js'
 
 function getClientErrorStatus(error: unknown) {
   if (
@@ -20,6 +21,11 @@ export const notFoundHandler: RequestHandler = (_req, res) => {
 }
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
+  if (error instanceof HttpError) {
+    res.set(error.headers).status(error.status).json({ error: error.publicMessage })
+    return
+  }
+
   const clientStatus = getClientErrorStatus(error)
 
   if (clientStatus) {

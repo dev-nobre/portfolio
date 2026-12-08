@@ -15,7 +15,9 @@
     "format:check": "prettier . --check",
     "dev:api": "npm run dev -w @portfolio/api",
     "build:api": "npm run build -w @portfolio/api",
-    "typecheck:api": "npm run typecheck -w @portfolio/api"
+    "typecheck:api": "npm run typecheck -w @portfolio/api",
+    "test:api": "npm run test -w @portfolio/api",
+    "admin:create": "npm run admin:create -w @portfolio/api"
   },
   "engines": {
     "node": ">=24"

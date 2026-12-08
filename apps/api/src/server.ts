@@ -1,9 +1,10 @@
 import { createApp } from './app.js'
-import { connectDatabase, disconnectDatabase } from './config/database.js'
+import { connectDatabase, databaseName, disconnectDatabase } from './config/database.js'
 import { env } from './config/env.js'
 
 try {
   await connectDatabase()
+  console.log(`Connected to MongoDB database "${databaseName()}"`)
 } catch (error) {
   const reason = error instanceof Error ? `${error.name}: ${error.message}` : 'Unknown error'
   console.error(`Failed to connect to MongoDB — ${reason}`)

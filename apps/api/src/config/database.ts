@@ -4,27 +4,28 @@ import { env } from './env.js'
 mongoose.set('strictQuery', true)
 mongoose.set('sanitizeFilter', true)
 
-mongoose.connection.on('disconnected', () => {
-  console.warn('MongoDB disconnected')
-})
+let connecting: Promise<typeof mongoose> | undefined
 
-mongoose.connection.on('reconnected', () => {
-  console.log('MongoDB reconnected')
-})
+export function connectDatabase() {
+  connecting ??= mongoose
+    .connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 10_000 })
+    .catch((error: unknown) => {
+      connecting = undefined
+      throw error
+    })
 
-export async function connectDatabase() {
-  await mongoose.connect(env.MONGODB_URI, {
-    serverSelectionTimeoutMS: 10_000,
-    autoIndex: env.NODE_ENV !== 'production',
-  })
-
-  console.log(`Connected to MongoDB database "${mongoose.connection.name}"`)
+  return connecting
 }
 
 export async function disconnectDatabase() {
+  connecting = undefined
   await mongoose.disconnect()
 }
 
 export function isDatabaseConnected() {
   return mongoose.connection.readyState === mongoose.ConnectionStates.connected
+}
+
+export function databaseName() {
+  return mongoose.connection.name
 }
