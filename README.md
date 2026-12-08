@@ -22,7 +22,7 @@ npm install
 Copy-Item apps\api\.env.example apps\api\.env   # then fill in MONGODB_URI
 npm run admin:create                           # create the admin account or reset its password
 npm run dev:api                                # http://127.0.0.1:4000
-npm run dev:web                                # http://localhost:5174
+npm run dev:web                                # http://localhost:5174 (admin panel at /admin)
 npm run test:api                               # uses an in-memory MongoDB
 ```
 
