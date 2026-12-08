@@ -20,3 +20,10 @@ This document records the threat model of each feature and the trade-offs that w
 - Rate limiting is keyed by IP. A distributed attack can still try about 30 passwords per IP every 15 minutes; the 15-character minimum and Argon2id keep that impractical.
 - There is a single admin and no second factor yet.
 - `TRUST_PROXY` must match the number of proxies in front of the API; a wrong value lets clients spoof their IP through `X-Forwarded-For`.
+
+## Admin panel
+
+- The route guard in the browser only decides what to render; every admin endpoint is protected by the API session and CSRF checks.
+- The panel code is a separate lazy-loaded chunk, so public visitors never download it.
+- `/admin` pages set `noindex, nofollow`. Unknown `/admin/*` paths redirect to the login page when there is no session, so the panel does not reveal which routes exist.
+- The client sends the CSRF token on every state-changing request and returns to the login page when the API answers `401`.
