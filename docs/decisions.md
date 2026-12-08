@@ -39,3 +39,7 @@ Inter (variable) and IBM Plex Mono are served from the application through Fonts
 ## ADR-010 — Typed translation dictionaries instead of an i18n library
 
 Interface strings live in typed dictionaries (`pt` is the source shape; `en` must match it, enforced by the compiler). Content strings come from the database in both languages. This avoids a dependency while the UI vocabulary is small; a library such as i18next can be adopted if pluralization, many locales or lazy-loaded translations become necessary.
+
+## ADR-011 — MongoDB Atlas with least privilege
+
+Development uses a dedicated Atlas database (`portfolio_dev`) accessed by a user with `readWrite` on that database only; production will use a separate database and credentials. Network access is restricted to an IP allow-list, never `0.0.0.0/0`. Mongoose runs with `sanitizeFilter` and `strictQuery` enabled to reduce NoSQL injection risk. The connection string lives only in environment variables.
